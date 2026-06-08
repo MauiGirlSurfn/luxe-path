@@ -4,6 +4,8 @@ import Home from './pages/Home';
 import Catalog from './pages/Catalog';
 import ProductDetail from './pages/ProductDetail';
 import Checkout from './pages/Checkout';
+import Blueprint from './pages/Blueprint';
+import Admin from './pages/Admin';
 
 function App() {
   return (
@@ -13,11 +15,10 @@ function App() {
           <Link to="/" className="text-2xl font-bold tracking-[0.2em]">LUXEPATH</Link>
           <nav className="hidden md:flex space-x-12 text-[10px] tracking-[0.3em] font-bold">
             <Link to="/catalog" className="hover:text-luxury-gold transition-colors duration-300">COLLECTION</Link>
-            <Link to="/catalog" className="hover:text-luxury-gold transition-colors duration-300">VETTED</Link>
+            <Link to="/blueprint" className="hover:text-luxury-gold transition-colors duration-300">BLUEPRINT</Link>
             <Link to="/checkout" className="hover:text-luxury-gold transition-colors duration-300">CART</Link>
           </nav>
           <div className="md:hidden">
-             {/* Simple Mobile Menu Placeholder */}
              <span className="text-[10px] tracking-widest font-bold">MENU</span>
           </div>
         </header>
@@ -28,6 +29,8 @@ function App() {
             <Route path="/catalog" element={<Catalog />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/checkout" element={<Checkout />} />
+            <Route path="/blueprint" element={<Blueprint />} />
+            <Route path="/admin" element={<Admin />} />
           </Routes>
         </main>
 

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "samsung-the-frame-65",
+    "name": "Samsung The Frame 65\" QLED 4K TV (2024)",
+    "category": "Tech/Decor",
+    "price": 1997,
+    "description": "Blends tech and home decor perfectly. The 'Art Mode' transforms your TV into a beautiful piece of art when you're not watching, making it a decor piece rather than just an electronic device.",
+    "features": [
+      "QLED 4K resolution",
+      "Art Mode with built-in Art Store",
+      "Anti-reflection with Matte Display",
+      "Slim-fit wall mount included"
+    ],
+    "image": "https://images.unsplash.com/photo-1593359677759-543733f79ef5?auto=format&fit=crop&q=80&w=800",
+    "source": "Dropship"
+  },
+  {
+    "id": "dyson-airwrap-complete",
+    "name": "Dyson Airwrap Complete Multi-Styler",
+    "category": "Tech/Beauty",
+    "price": 599,
+    "description": "The only multi-styler to curl, shape and hide flyaways using the Coanda effect – with no extreme heat. Re-engineered attachments harness enhanced Coanda airflow for faster, easier styling.",
+    "features": [
+      "Powered by the Dyson digital motor V9",
+      "No extreme heat",
+      "Attracts and wraps hair using air",
+      "Styles and dries simultaneously"
+    ],
+    "image": "https://images.unsplash.com/photo-1620331311520-246422ff82f9?auto=format&fit=crop&q=80&w=800",
+    "source": "Dropship"
+  },
+  {
+    "id": "sonos-arc-sub-bundle",
+    "name": "Sonos Arc + Sub Gen 3 Bundle",
+    "category": "Tech/Audio",
+    "price": 1598,
+    "description": "The flagship home cinema bundle from the world's leading premium wireless audio brand. Bring all your entertainment to life with the extraordinary sound of Arc and the heart-pounding bass of Sub.",
+    "features": [
+      "Dolby Atmos support",
+      "Tuned by Oscar-winning sound engineers",
+      "Wireless connection to Sub",
+      "Voice control with Amazon Alexa and Google Assistant"
+    ],
+    "image": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&q=80&w=800",
+    "source": "Affiliate"
+  },
+  {
+    "id": "herman-miller-aeron",
+    "name": "Herman Miller Aeron Chair (Fully Loaded)",
+    "category": "Lifestyle/Office",
+    "price": 1795,
+    "description": "The gold standard for ergonomic office chairs. Meticulously designed to provide exceptional comfort and support for long hours of work, it's an investment in your health and productivity.",
+    "features": [
+      "Pellicle 8Z suspension material",
+      "PostureFit SL for spinal support",
+      "Fully adjustable arms",
+      "12-year warranty"
+    ],
+    "image": "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&q=80&w=800",
+    "source": "Dropship"
+  },
+  {
+    "id": "breville-barista-touch-impress",
+    "name": "Breville Barista Touch Impress Espresso Machine",
+    "category": "Lifestyle/Kitchen",
+    "price": 1299,
+    "description": "Cafe-quality espresso at home without the complexity. The Impress Puck System provides precise espresso extraction and automated milk texturing, all guided via an intuitive touchscreen.",
+    "features": [
+      "Assisted tamping with a 7lb impression",
+      "Auto MilQ hands-free microfoam",
+      "Barista Guidance on screen",
+      "3-second heat up time"
+    ],
+    "image": "https://images.unsplash.com/photo-1510972527921-ce03766a1cf1?auto=format&fit=crop&q=80&w=800",
+    "source": "Dropship"
+  },
+  {
+    "id": "peloton-bike-plus",
+    "name": "Peloton Bike+",
+    "category": "Lifestyle/Fitness",
+    "price": 2495,
+    "description": "The ultimate connected fitness experience. Featuring a 24\" rotating touchscreen for a seamless transition from cycling to floor workouts, and a high-fidelity four-speaker sound system.",
+    "features": [
+      "24\" rotating touchscreen",
+      "Auto-resistance with digital control",
+      "Apple GymKit integration",
+      "High-fidelity four-speaker system"
+    ],
+    "image": "https://images.unsplash.com/photo-1591117207239-7ad59a057fd6?auto=format&fit=crop&q=80&w=800",
+    "source": "Affiliate"
+  },
+  {
+    "id": "litter-robot-4",
+    "name": "Litter-Robot 4 by Whisker",
+    "category": "Lifestyle/Pet Tech",
+    "price": 699,
+    "description": "The highest-rated self-cleaning litter box for cats. Never scoop again while providing a clean bed of litter for your cat every time. Features advanced OdorTrap technology and real-time monitoring.",
+    "features": [
+      "Self-cleaning after every use",
+      "Advanced odor control",
+      "Cat presence and waste drawer sensors",
+      "Whisker app integration"
+    ],
+    "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=800",
+    "source": "Affiliate"
+  },
+  {
+    "id": "dji-mavic-3-classic",
+    "name": "DJI Mavic 3 Classic Drone",
+    "category": "Tech/Outdoor",
+    "price": 1469,
+    "description": "Capture stunning aerial imagery with a professional Hasselblad camera. Featuring a 4/3 CMOS sensor and 5.1K video recording, it's the ultimate tool for travel and content creators.",
+    "features": [
+      "4/3 CMOS Hasselblad Camera",
+      "5.1K/50fps Video",
+      "46-minute Max Flight Time",
+      "Omnidirectional Obstacle Sensing"
+    ],
+    "image": "https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?auto=format&fit=crop&q=80&w=800",
+    "source": "Dropship"
+  },
+  {
+    "id": "vitamix-a3500",
+    "name": "Vitamix A3500 Ascent Series Blender",
+    "category": "Lifestyle/Kitchen",
+    "price": 749,
+    "description": "The flagship model of the Vitamix Ascent Series. With touchscreen controls and wireless connectivity, it provides professional-grade blending performance for the health-conscious home.",
+    "features": [
+      "5 program settings (Smoothies, Soups, etc.)",
+      "Touchscreen interface",
+      "Built-in wireless connectivity",
+      "Programmable Timer"
+    ],
+    "image": "https://images.unsplash.com/photo-1574630133144-0d8b07e1e441?auto=format&fit=crop&q=80&w=800",
+    "source": "Dropship"
+  },
+  {
+    "id": "tonal-smart-gym",
+    "name": "Tonal Smart Home Gym",
+    "category": "Lifestyle/Fitness",
+    "price": 3495,
+    "description": "The world's most intelligent home gym. Tonal uses digital weight and AI-powered coaching to provide a full-body workout that's more effective than traditional weights.",
+    "features": [
+      "Up to 200 lbs of digital resistance",
+      "AI-powered weight adjustments",
+      "Wall-mounted, compact design",
+      "Live and on-demand classes"
+    ],
+    "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=800",
+    "source": "Affiliate"
+  }
+]

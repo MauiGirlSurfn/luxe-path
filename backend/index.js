@@ -24,7 +24,7 @@ const queryDb = (sql) => {
 };
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'LuxePath API is running' });
+  res.json({ status: 'ok', message: 'Evelyn & Stone API is running' });
 });
 
 // Products API - Fetch from DB
@@ -84,6 +84,21 @@ app.get('/api/leads', (req, res) => {
     res.json(leads);
   } catch (err) {
     res.status(500).json({ message: 'Error fetching leads' });
+  }
+});
+
+// Products Management API - POST (Admin Only)
+app.post('/api/products', (req, res) => {
+  const { id, name, category, price, description, image, source, features } = req.body;
+  if (!id || !name) return res.status(400).json({ message: 'ID and Name are required' });
+
+  try {
+    const featuresJson = JSON.stringify(features || []);
+    queryDb(`INSERT INTO products (id, name, category, price, description, image, source, features) 
+             VALUES ('${id}', '${name}', '${category}', ${price || 0}, '${description}', '${image}', '${source}', '${featuresJson}')`);
+    res.status(201).json({ message: 'Product added' });
+  } catch (err) {
+    res.status(500).json({ message: 'Error adding product' });
   }
 });
 

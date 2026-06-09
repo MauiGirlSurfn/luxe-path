@@ -17,7 +17,7 @@ const Home = () => {
             Defining the Future of Luxury
           </span>
           <h1 className="text-6xl lg:text-8xl font-bold mb-10 tracking-tight leading-none text-black">
-            LuxePath
+            Evelyn & Stone
           </h1>
           <p className="text-lg lg:text-xl text-gray-500 mb-12 max-w-xl mx-auto font-light leading-relaxed">
             A meticulously vetted gallery of high-ticket innovations and timeless premium essentials. 

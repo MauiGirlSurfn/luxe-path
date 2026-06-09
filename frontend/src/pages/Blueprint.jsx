@@ -32,7 +32,7 @@ const Blueprint = () => {
           The Future, Curated.
         </span>
         <h1 className="text-4xl lg:text-6xl font-bold mb-10 tracking-tight leading-tight">
-          THE QUIET LUXURY BLUEPRINT
+          THE EVELYN & STONE BLUEPRINT
         </h1>
         <p className="text-xl text-gray-500 mb-16 font-light leading-relaxed">
           Get exclusive access to the world’s most innovative high-ticket essentials and the reports that vet them.
@@ -41,7 +41,7 @@ const Blueprint = () => {
         <div className="bg-luxury-off-white p-12 lg:p-16 mb-16 text-left">
           <h2 className="text-2xl font-bold mb-8 italic">Stop searching. Start discovering.</h2>
           <p className="text-gray-600 mb-10 leading-relaxed">
-            "The Quiet Luxury Blueprint" is our monthly masterclass in curated excellence. From the latest in smart-home automation to artisan-crafted lifestyle assets, we deliver the top 1% of high-ticket innovations directly to your inbox.
+            "The Evelyn & Stone Blueprint" is our monthly masterclass in curated excellence. From the latest in smart-home automation to artisan-crafted lifestyle assets, we deliver the top 1% of high-ticket innovations directly to your inbox.
           </p>
           
           <div className="space-y-6">

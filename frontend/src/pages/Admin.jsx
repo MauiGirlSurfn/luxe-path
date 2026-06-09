@@ -6,6 +6,43 @@ const Admin = () => {
   const [password, setPassword] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState('leads');
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newProduct, setNewProduct] = useState({
+    id: '',
+    name: '',
+    category: '',
+    price: '',
+    description: '',
+    image: '',
+    source: 'Dropship',
+    features: ''
+  });
+
+  const handleAddProduct = async (e) => {
+    e.preventDefault();
+    const productData = {
+      ...newProduct,
+      price: parseFloat(newProduct.price),
+      features: newProduct.features.split(',').map(f => f.trim())
+    };
+
+    try {
+      const res = await fetch('http://localhost:5000/api/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(productData),
+      });
+      if (res.ok) {
+        setShowAddForm(false);
+        setNewProduct({ id: '', name: '', category: '', price: '', description: '', image: '', source: 'Dropship', features: '' });
+        fetchProducts();
+      } else {
+        alert('Error adding product');
+      }
+    } catch (err) {
+      alert('Connection failed');
+    }
+  };
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -59,7 +96,7 @@ const Admin = () => {
         <header className="flex justify-between items-end mb-12 border-b border-gray-100 pb-8">
           <div>
             <h1 className="text-3xl font-bold tracking-tight mb-2">Command Centre</h1>
-            <p className="text-gray-400 text-[10px] tracking-widest uppercase">LuxePath Internal Management</p>
+            <p className="text-gray-400 text-[10px] tracking-widest uppercase">Evelyn & Stone Internal Management</p>
           </div>
           <nav className="flex space-x-8 text-[10px] tracking-widest font-bold">
             <button 
@@ -100,19 +137,43 @@ const Admin = () => {
 
         {activeTab === 'products' && (
           <div className="grid grid-cols-1 gap-6">
-            {products.map(product => (
-              <div key={product.id} className="flex items-center border border-gray-100 p-6 hover:bg-luxury-off-white transition-colors">
-                <img src={product.image} className="h-20 w-20 object-cover mr-8 grayscale" alt="" />
-                <div className="flex-grow">
-                  <h3 className="font-bold">{product.name}</h3>
-                  <p className="text-[10px] text-gray-400 tracking-widest uppercase">{product.category} • ${product.price}</p>
+            {showAddForm ? (
+              <form onSubmit={handleAddProduct} className="border-2 border-black p-8 bg-luxury-off-white">
+                <h3 className="text-sm font-bold tracking-widest uppercase mb-6">New Product Details</h3>
+                <div className="grid grid-cols-2 gap-6">
+                  <input type="text" placeholder="ID (slug)" value={newProduct.id} onChange={e => setNewProduct({...newProduct, id: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm" required />
+                  <input type="text" placeholder="Product Name" value={newProduct.name} onChange={e => setNewProduct({...newProduct, name: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm" required />
+                  <input type="text" placeholder="Category" value={newProduct.category} onChange={e => setNewProduct({...newProduct, category: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm" />
+                  <input type="number" placeholder="Price" value={newProduct.price} onChange={e => setNewProduct({...newProduct, price: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm" />
+                  <input type="text" placeholder="Image URL" value={newProduct.image} onChange={e => setNewProduct({...newProduct, image: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm col-span-2" />
+                  <textarea placeholder="Description" value={newProduct.description} onChange={e => setNewProduct({...newProduct, description: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm col-span-2" rows="2"></textarea>
+                  <input type="text" placeholder="Features (comma separated)" value={newProduct.features} onChange={e => setNewProduct({...newProduct, features: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm col-span-2" />
                 </div>
-                <button className="text-[10px] tracking-widest font-bold border border-black px-4 py-2 hover:bg-black hover:text-white transition-all">EDIT</button>
-              </div>
-            ))}
-            <button className="mt-8 border-2 border-dashed border-gray-200 py-12 text-[10px] tracking-[0.3em] font-bold text-gray-400 hover:border-black hover:text-black transition-all uppercase">
-              + Add New Listing
-            </button>
+                <div className="flex space-x-4 mt-8">
+                  <button type="submit" className="bg-black text-white px-8 py-3 text-[10px] font-bold tracking-widest uppercase">Save Listing</button>
+                  <button type="button" onClick={() => setShowAddForm(false)} className="border border-black px-8 py-3 text-[10px] font-bold tracking-widest uppercase">Cancel</button>
+                </div>
+              </form>
+            ) : (
+              <>
+                {products.map(product => (
+                  <div key={product.id} className="flex items-center border border-gray-100 p-6 hover:bg-luxury-off-white transition-colors">
+                    <img src={product.image} className="h-20 w-20 object-cover mr-8 grayscale" alt="" />
+                    <div className="flex-grow">
+                      <h3 className="font-bold">{product.name}</h3>
+                      <p className="text-[10px] text-gray-400 tracking-widest uppercase">{product.category} • ${product.price}</p>
+                    </div>
+                    <button className="text-[10px] tracking-widest font-bold border border-black px-4 py-2 hover:bg-black hover:text-white transition-all">EDIT</button>
+                  </div>
+                ))}
+                <button 
+                  onClick={() => setShowAddForm(true)}
+                  className="mt-8 border-2 border-dashed border-gray-200 py-12 text-[10px] tracking-[0.3em] font-bold text-gray-400 hover:border-black hover:text-black transition-all uppercase"
+                >
+                  + Add New Listing
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>

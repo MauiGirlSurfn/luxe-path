@@ -20,7 +20,7 @@ const Home = () => {
             Evelyn & Stone
           </h1>
           <p className="text-lg lg:text-xl text-gray-500 mb-12 max-w-xl mx-auto font-light leading-relaxed">
-            A meticulously vetted gallery of high-ticket innovations and timeless premium essentials. 
+            A meticulously vetted gallery of exceptional innovations and timeless premium essentials. 
             Curated for the discerning, the early, and the elite.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">

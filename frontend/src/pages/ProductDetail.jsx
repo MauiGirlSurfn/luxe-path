@@ -7,7 +7,8 @@ const ProductDetail = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/products/${id}`)
+    const apiUrl = import.meta.env.VITE_API_URL || '';
+    fetch(`${apiUrl}/api/products/${id}`)
       .then(res => res.json())
       .then(data => {
         setProduct(data);
@@ -88,14 +89,25 @@ const ProductDetail = () => {
             </div>
 
             <div className="mt-auto pt-10">
-              <Link 
-                to="/checkout"
-                className="block w-full bg-black text-white text-center py-5 tracking-[0.3em] text-xs font-bold hover:bg-luxury-gold transition-all duration-500 uppercase"
-              >
-                Acquire Now
-              </Link>
+              {product.purchase_url ? (
+                <a 
+                  href={product.purchase_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full bg-black text-white text-center py-5 tracking-[0.3em] text-xs font-bold hover:bg-luxury-gold transition-all duration-500 uppercase"
+                >
+                  Acquire Now
+                </a>
+              ) : (
+                <button 
+                  disabled
+                  className="block w-full bg-gray-200 text-gray-400 text-center py-5 tracking-[0.3em] text-xs font-bold uppercase cursor-not-allowed"
+                >
+                  Unavailable
+                </button>
+              )}
               <p className="text-[10px] text-center mt-4 text-gray-400 tracking-widest uppercase">
-                Secure transaction guaranteed
+                {product.source === 'Affiliate' ? 'Verified Official Partner' : 'Secure transaction guaranteed'}
               </p>
             </div>
           </div>

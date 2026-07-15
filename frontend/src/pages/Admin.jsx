@@ -15,7 +15,8 @@ const Admin = () => {
     description: '',
     image: '',
     source: 'Dropship',
-    features: ''
+    features: '',
+    purchase_url: ''
   });
 
   const handleAddProduct = async (e) => {
@@ -27,7 +28,8 @@ const Admin = () => {
     };
 
     try {
-      const res = await fetch('http://localhost:5000/api/products', {
+      const apiUrl = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${apiUrl}/api/products`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(productData),
@@ -61,13 +63,15 @@ const Admin = () => {
   }, [isAuthenticated]);
 
   const fetchLeads = async () => {
-    const res = await fetch('http://localhost:5000/api/leads');
+    const apiUrl = import.meta.env.VITE_API_URL || '';
+    const res = await fetch(`${apiUrl}/api/leads`);
     const data = await res.json();
     setLeads(data);
   };
 
   const fetchProducts = async () => {
-    const res = await fetch('http://localhost:5000/api/products');
+    const apiUrl = import.meta.env.VITE_API_URL || '';
+    const res = await fetch(`${apiUrl}/api/products`);
     const data = await res.json();
     setProducts(data);
   };
@@ -148,6 +152,7 @@ const Admin = () => {
                   <input type="text" placeholder="Image URL" value={newProduct.image} onChange={e => setNewProduct({...newProduct, image: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm col-span-2" />
                   <textarea placeholder="Description" value={newProduct.description} onChange={e => setNewProduct({...newProduct, description: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm col-span-2" rows="2"></textarea>
                   <input type="text" placeholder="Features (comma separated)" value={newProduct.features} onChange={e => setNewProduct({...newProduct, features: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm col-span-2" />
+                  <input type="text" placeholder="Purchase/Affiliate URL" value={newProduct.purchase_url} onChange={e => setNewProduct({...newProduct, purchase_url: e.target.value})} className="border-b border-gray-300 bg-transparent py-2 outline-none text-sm col-span-2" />
                 </div>
                 <div className="flex space-x-4 mt-8">
                   <button type="submit" className="bg-black text-white px-8 py-3 text-[10px] font-bold tracking-widest uppercase">Save Listing</button>

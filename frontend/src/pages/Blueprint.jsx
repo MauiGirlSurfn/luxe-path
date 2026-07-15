@@ -8,7 +8,8 @@ const Blueprint = () => {
     e.preventDefault();
     setStatus('Submitting...');
     try {
-      const response = await fetch('http://localhost:5000/api/leads', {
+      const apiUrl = import.meta.env.VITE_API_URL || '';
+      const response = await fetch(`${apiUrl}/api/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -35,13 +36,13 @@ const Blueprint = () => {
           THE EVELYN & STONE BLUEPRINT
         </h1>
         <p className="text-xl text-gray-500 mb-16 font-light leading-relaxed">
-          Get exclusive access to the world’s most innovative high-ticket essentials and the reports that vet them.
+          Get exclusive access to the world’s most innovative premium essentials and the reports that vet them.
         </p>
 
         <div className="bg-luxury-off-white p-12 lg:p-16 mb-16 text-left">
           <h2 className="text-2xl font-bold mb-8 italic">Stop searching. Start discovering.</h2>
           <p className="text-gray-600 mb-10 leading-relaxed">
-            "The Evelyn & Stone Blueprint" is our monthly masterclass in curated excellence. From the latest in smart-home automation to artisan-crafted lifestyle assets, we deliver the top 1% of high-ticket innovations directly to your inbox.
+            "The Evelyn & Stone Blueprint" is our monthly masterclass in curated excellence. From the latest in smart-home automation to artisan-crafted lifestyle assets, we deliver the top 1% of global innovations directly to your inbox.
           </p>
           
           <div className="space-y-6">
@@ -49,7 +50,7 @@ const Blueprint = () => {
             <ul className="space-y-4 text-sm text-gray-500">
               <li className="flex items-center">
                 <span className="h-1 w-1 bg-black rounded-full mr-4"></span>
-                <strong>The 2024 High-Ticket Vetting Report:</strong> See how we select our collection.
+                <strong>The 2024 Innovation Vetting Report:</strong> See how we select our collection.
               </li>
               <li className="flex items-center">
                 <span className="h-1 w-1 bg-black rounded-full mr-4"></span>

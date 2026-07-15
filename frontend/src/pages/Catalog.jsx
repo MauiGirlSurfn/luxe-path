@@ -6,7 +6,8 @@ const Catalog = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/products')
+    const apiUrl = import.meta.env.VITE_API_URL || '';
+    fetch(`${apiUrl}/api/products`)
       .then(res => res.json())
       .then(data => {
         setProducts(data);
@@ -37,28 +38,40 @@ const Catalog = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
           {products.map(product => (
-            <Link key={product.id} to={`/product/${product.id}`} className="group">
-              <div className="aspect-[4/5] bg-luxury-off-white overflow-hidden mb-6 relative">
-                <img 
-                  src={product.image} 
-                  alt={product.name}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-110"
-                />
-                <div className="absolute top-4 left-4">
-                  <span className="bg-white/90 px-3 py-1 text-[10px] tracking-widest font-bold uppercase">
-                    {product.category}
-                  </span>
+            <div key={product.id} className="group flex flex-col">
+              <Link to={`/product/${product.id}`} className="block flex-grow">
+                <div className="aspect-[4/5] bg-luxury-off-white overflow-hidden mb-6 relative">
+                  <img 
+                    src={product.image} 
+                    alt={product.name}
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-110"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <span className="bg-white/90 px-3 py-1 text-[10px] tracking-widest font-bold uppercase">
+                      {product.category}
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <div className="text-center">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-luxury-gold transition-colors duration-300">
-                  {product.name}
-                </h3>
-                <p className="text-sm tracking-widest text-gray-500">
-                  ${product.price.toLocaleString()}
-                </p>
-              </div>
-            </Link>
+                <div className="text-center mb-4">
+                  <h3 className="text-lg font-bold mb-2 group-hover:text-luxury-gold transition-colors duration-300">
+                    {product.name}
+                  </h3>
+                  <p className="text-sm tracking-widest text-gray-500">
+                    ${product.price.toLocaleString()}
+                  </p>
+                </div>
+              </Link>
+              {product.purchase_url && (
+                <a 
+                  href={product.purchase_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-center py-3 border border-black text-[10px] tracking-[0.3em] font-bold hover:bg-black hover:text-white transition-all duration-300 uppercase"
+                >
+                  Acquire
+                </a>
+              )}
+            </div>
           ))}
         </div>
       </div>
